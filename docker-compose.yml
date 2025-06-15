@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  embedding-service:
+    build: 
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - "./models:/app/models"
+    environment:
+      - MODEL_PATH=/app/models/multilingual-e5-large-instruct-q8_0.gguf
+      
+volumes:
+  models:
+    driver: local 
